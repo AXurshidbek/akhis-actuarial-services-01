@@ -126,7 +126,7 @@ const en = {
 
   // Team
   team_kicker: "People",
-  team_title: "Executive Leadership",
+  team_title: "Our Team",
   team_lead: "A senior practice led by qualified actuaries with academic credentials and international audit experience.",
   team_member: "Senior Actuary",
   team_placeholder_role_1: "Partner, IFRS 17 Practice",
@@ -287,7 +287,7 @@ const ru: typeof en = {
   svc_consulting_b: "Тарификация, резервирование, анализ прибыльности и развитие продуктов.",
 
   team_kicker: "Команда",
-  team_title: "Исполнительное руководство",
+  team_title: "Наша команда",
   team_lead: "Старшая практика под руководством квалифицированных актуариев с академическими степенями и международным аудиторским опытом.",
   team_member: "Старший актуарий",
   team_placeholder_role_1: "Партнёр, практика IFRS 17",
@@ -444,7 +444,7 @@ const uz: typeof en = {
   svc_consulting_b: "Tariflash, zaxiralash, foyda tahlili va mahsulotni rivojlantirish bo'yicha maslahat.",
 
   team_kicker: "Jamoa",
-  team_title: "Ijro rahbariyati",
+  team_title: "Bizning jamoamiz",
   team_lead: "Akademik darajalar va xalqaro audit tajribasiga ega malakali aktuariylar boshchiligidagi yuqori amaliyot.",
   team_member: "Katta aktuariy",
   team_placeholder_role_1: "Sherik, IFRS 17 amaliyoti",
