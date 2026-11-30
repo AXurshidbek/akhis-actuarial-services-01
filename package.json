@@ -14,7 +14,9 @@
     "telegram:webhook": "node --env-file-if-exists=.env scripts/telegram-webhook.mjs",
     "telegram:poll": "node --env-file-if-exists=.env scripts/telegram-poll.mjs",
     "smtp:test": "node --env-file-if-exists=.env scripts/smtp-test.mjs",
-    "dev:worker": "npm run build && wrangler dev --config .output/server/wrangler.json --env-file \"$PWD/.env\" --persist-to .wrangler/state --port 8787"
+    "dev:worker": "npm run build && wrangler dev --config .output/server/wrangler.json --env-file \"$PWD/.env\" --persist-to .wrangler/state --port 8787",
+    "deploy": "node scripts/predeploy-check.mjs && npm test && npm run build && wrangler deploy --config .output/server/wrangler.json",
+    "secrets:push": "node scripts/push-secrets.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
