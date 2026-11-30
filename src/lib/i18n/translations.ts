@@ -7,6 +7,7 @@ const en = {
   nav_why: "Why AKHIS",
   nav_services: "Services",
   nav_team: "Team",
+  nav_clients: "Clients",
   nav_insights: "Insights",
   nav_contact: "Contact",
   nav_consult: "Request Consultation",
@@ -128,10 +129,10 @@ const en = {
   team_kicker: "People",
   team_title: "Our Team",
   team_lead: "A senior practice led by qualified actuaries with academic credentials and international audit experience.",
-  team_member: "Senior Actuary",
-  team_placeholder_role_1: "Partner, IFRS 17 Practice",
-  team_placeholder_role_2: "Partner, Employee Benefits",
-  team_placeholder_role_3: "Director, Data & Analytics",
+
+  clients_kicker: "Clients",
+  clients_title: "Trusted by Leading Organizations",
+  clients_lead: "Insurance companies and major enterprises of Uzbekistan that rely on our actuarial expertise.",
 
   // Insights
   insights_kicker: "Insights",
@@ -177,6 +178,7 @@ const ru: typeof en = {
   nav_why: "Почему AKHIS",
   nav_services: "Услуги",
   nav_team: "Команда",
+  nav_clients: "Клиенты",
   nav_insights: "Аналитика",
   nav_contact: "Контакты",
   nav_consult: "Запросить консультацию",
@@ -289,10 +291,10 @@ const ru: typeof en = {
   team_kicker: "Команда",
   team_title: "Наша команда",
   team_lead: "Старшая практика под руководством квалифицированных актуариев с академическими степенями и международным аудиторским опытом.",
-  team_member: "Старший актуарий",
-  team_placeholder_role_1: "Партнёр, практика IFRS 17",
-  team_placeholder_role_2: "Партнёр, вознаграждения работникам",
-  team_placeholder_role_3: "Директор, данные и аналитика",
+
+  clients_kicker: "Клиенты",
+  clients_title: "Нам доверяют ведущие организации",
+  clients_lead: "Страховые компании и крупнейшие предприятия Узбекистана, которые доверяют нашей актуарной экспертизе.",
 
   insights_kicker: "Аналитика",
   insights_title: "Взгляд из нашей практики",
@@ -334,6 +336,7 @@ const uz: typeof en = {
   nav_why: "Nega AKHIS",
   nav_services: "Xizmatlar",
   nav_team: "Jamoa",
+  nav_clients: "Mijozlar",
   nav_insights: "Tahlil",
   nav_contact: "Aloqa",
   nav_consult: "Konsultatsiya so'rash",
@@ -446,10 +449,10 @@ const uz: typeof en = {
   team_kicker: "Jamoa",
   team_title: "Bizning jamoamiz",
   team_lead: "Akademik darajalar va xalqaro audit tajribasiga ega malakali aktuariylar boshchiligidagi yuqori amaliyot.",
-  team_member: "Katta aktuariy",
-  team_placeholder_role_1: "Sherik, IFRS 17 amaliyoti",
-  team_placeholder_role_2: "Sherik, xodimlarga to'lovlar",
-  team_placeholder_role_3: "Direktor, ma'lumotlar va analitika",
+
+  clients_kicker: "Mijozlar",
+  clients_title: "Bizga yetakchi tashkilotlar ishonadi",
+  clients_lead: "Bizning aktuar tajribamizga ishonch bildirgan sug'urta kompaniyalari va O'zbekistonning yirik korxonalari.",
 
   insights_kicker: "Tahlil",
   insights_title: "Bizning amaliyotimizdan qarashlar",

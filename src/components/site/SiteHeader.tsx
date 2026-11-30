@@ -21,6 +21,7 @@ export function SiteHeader() {
     { to: "/why-akhis", label: t("nav_why") },
     { to: "/services", label: t("nav_services") },
     { to: "/team", label: t("nav_team") },
+    { to: "/clients", label: t("nav_clients") },
     { to: "/insights", label: t("nav_insights") },
     { to: "/contact", label: t("nav_contact") },
   ];
@@ -38,12 +39,12 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-7 min-[1400px]:flex">
           {nav.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="text-[13px] font-medium tracking-wide text-foreground/75 transition-colors hover:text-primary"
+              className="whitespace-nowrap text-[13px] font-medium tracking-wide text-foreground/75 transition-colors hover:text-primary"
               activeProps={{ className: "text-primary" }}
             >
               {n.label}
@@ -89,7 +90,7 @@ export function SiteHeader() {
           </Link>
 
           <button
-            className="lg:hidden"
+            className="min-[1400px]:hidden"
             onClick={() => setOpen(!open)}
             aria-label="Menu"
           >
@@ -99,7 +100,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background lg:hidden">
+        <div className="border-t border-border bg-background min-[1400px]:hidden">
           <nav className="container-px mx-auto flex max-w-[1400px] flex-col py-4">
             {nav.map((n) => (
               <Link
