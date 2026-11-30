@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { ConfigError, getSmtpConfig, parseAddress } from "../config.server";
-import { buildReplyEmail, createSmtpMailer, EmailDeliveryError } from "../email.server";
+import {
+  buildReplyEmail,
+  createSmtpMailer,
+  EmailDeliveryError,
+  isCloudflareWorkers,
+} from "../email.server";
 import type { NotificationDetails } from "../types";
 
 const consultation: NotificationDetails = {
@@ -141,5 +146,11 @@ describe("SMTP configuration", () => {
       email: "office@akhis.uz",
     });
     expect(() => parseAddress("not an address")).toThrow(ConfigError);
+  });
+});
+
+describe("platform detection", () => {
+  it("uses nodemailer outside Cloudflare Workers (Node, Vercel)", () => {
+    expect(isCloudflareWorkers()).toBe(false);
   });
 });

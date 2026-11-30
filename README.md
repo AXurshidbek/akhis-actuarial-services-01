@@ -6,7 +6,7 @@ answer is emailed to the client.
 
 - **Framework:** [TanStack Start](https://tanstack.com/start) (React 19, file-based routing,
   server functions), Tailwind CSS 4, shadcn/ui components
-- **Hosting:** Cloudflare Workers (built with nitro), Cloudflare KV for idempotency
+- **Hosting:** Vercel (Upstash Redis for idempotency) or Cloudflare Workers (KV); built with nitro
 - **Integrations:** Telegram Bot API (notifications + webhook), SMTP (reply emails)
 - **Tests:** Vitest
 
@@ -20,8 +20,8 @@ cp .env.example .env     # then fill in the values (see below)
 npm run dev              # http://localhost:8080
 ```
 
-`npm run dev` is enough for working on pages and the form. Reply emails only work on the
-Cloudflare runtime — see [Testing the Telegram → email flow](#testing-the-telegram--email-flow).
+`npm run dev` runs the whole site, including the form, Telegram notifications and reply
+emails — see [Testing the Telegram → email flow](#testing-the-telegram--email-flow).
 
 ## Scripts
 
@@ -43,17 +43,18 @@ Cloudflare runtime — see [Testing the Telegram → email flow](#testing-the-te
 All settings are environment variables: `.env` locally (git-ignored), Worker secrets in
 production. `.env.example` documents each one.
 
-| Variable                                 | Purpose                                                            |
-| ---------------------------------------- | ------------------------------------------------------------------ |
-| `TELEGRAM_BOT_TOKEN`                     | Bot token from @BotFather                                          |
-| `TELEGRAM_ADMIN_IDS`                     | Comma-separated numeric Telegram user IDs that receive requests    |
-| `TELEGRAM_WEBHOOK_SECRET`                | Random 16–256 chars; Telegram sends it with every webhook call     |
-| `TELEGRAM_API_BASE_URL`                  | Optional, for a self-hosted Bot API server                         |
-| `EMAIL_HOST`, `EMAIL_PORT`               | SMTP server (587 + `EMAIL_USE_TLS=true`, or 465 + `EMAIL_USE_SSL`) |
-| `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | SMTP login (use an app password, not the account password)         |
-| `EMAIL_USE_TLS`, `EMAIL_USE_SSL`         | STARTTLS or implicit TLS — exactly one should be `true`            |
-| `DEFAULT_FROM_EMAIL`                     | Sender, e.g. `AKHIS Actuarial Services <office@example.com>`       |
-| `EMAIL_SIGNATURE`                        | Optional signature line (default: AKHIS Actuarial Services)        |
+| Variable                                 | Purpose                                                                               |
+| ---------------------------------------- | ------------------------------------------------------------------------------------- |
+| `TELEGRAM_BOT_TOKEN`                     | Bot token from @BotFather                                                             |
+| `TELEGRAM_ADMIN_IDS`                     | Comma-separated numeric Telegram user IDs that receive requests                       |
+| `TELEGRAM_WEBHOOK_SECRET`                | Random 16–256 chars; Telegram sends it with every webhook call                        |
+| `TELEGRAM_API_BASE_URL`                  | Optional, for a self-hosted Bot API server                                            |
+| `EMAIL_HOST`, `EMAIL_PORT`               | SMTP server (587 + `EMAIL_USE_TLS=true`, or 465 + `EMAIL_USE_SSL`)                    |
+| `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | SMTP login (use an app password, not the account password)                            |
+| `EMAIL_USE_TLS`, `EMAIL_USE_SSL`         | STARTTLS or implicit TLS — exactly one should be `true`                               |
+| `DEFAULT_FROM_EMAIL`                     | Sender, e.g. `AKHIS Actuarial Services <office@example.com>`                          |
+| `EMAIL_SIGNATURE`                        | Optional signature line (default: AKHIS Actuarial Services)                           |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN`   | Vercel only: Upstash Redis for duplicate protection (added by the Vercel integration) |
 
 Every administrator must open the bot and press **Start** once; Telegram does not let a bot
 message users who have not started it.
@@ -92,28 +93,29 @@ all three languages. All user-facing text lives in `src/lib/i18n/translations.ts
 5. The reply is emailed to the client from `DEFAULT_FROM_EMAIL`, and the administrator gets
    a ✅ (or ❌ with the reason in the logs).
 
-Cloudflare KV (`CONSULTATIONS_KV`) remembers processed submissions and replies so that
+Cloudflare KV (`CONSULTATIONS_KV`) or Upstash Redis on Vercel remembers processed submissions and replies so that
 double clicks and Telegram redeliveries never send anything twice. Secrets are never sent to
 the browser or written to logs.
 
 ## Testing the Telegram → email flow
 
-The email library uses Cloudflare's socket API, so emails are sent only on the Workers
-runtime. Locally, use two terminals:
+Telegram delivers replies to a public webhook, which a local machine doesn't have, so use
+the poller to pass them to the local site. Two terminals:
 
 ```sh
-npm run dev:worker       # site at http://localhost:8787
-npm run telegram:poll    # passes Telegram updates to the local site
+npm run dev                                       # http://localhost:8080
+npm run telegram:poll -- http://localhost:8080    # passes Telegram updates to it
 ```
 
-Submit the form at http://localhost:8787/contact, then reply to the notification in
+Submit the form at http://localhost:8080/contact, then reply to the notification in
 Telegram. Use a separate test bot for this: a bot delivers updates either to a webhook
-(the live site) or to polling, not both.
+(the live site) or to polling, not both. To test on the Cloudflare runtime instead, use
+`npm run dev:worker` (port 8787) and `npm run telegram:poll`.
 
 ## Deployment
 
-See **[DEPLOY.md](DEPLOY.md)** for the full Cloudflare setup (login, KV namespace, deploy,
-secrets, webhook, custom domain).
+See **[DEPLOY.md](DEPLOY.md)**: Vercel (repository import, Upstash Redis, environment
+variables, webhook, domain) or Cloudflare Workers.
 
 ## Before launch
 

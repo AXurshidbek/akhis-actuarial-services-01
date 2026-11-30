@@ -1,10 +1,46 @@
-# Deploying to Cloudflare Workers
+# Deployment
 
-The site (pages, contact form, Telegram webhook) runs as one Cloudflare Worker named
-`akhis-actuarial-services`. All settings live in `.env` locally and as encrypted Worker
-secrets in production.
+The same code deploys to **Vercel** (current choice) or **Cloudflare Workers**. The build
+detects the platform automatically. All settings live in `.env` locally and as environment
+variables / secrets on the platform — `.env` itself is never uploaded.
 
-## First deployment
+## Vercel
+
+1. **Import the Git repository** in Vercel (Add New → Project). Keep the defaults:
+   build command `npm run build`; the build writes `.vercel/output`, which Vercel uses
+   directly. If the deployment shows 404 for every page, set Framework Preset to
+   **Other** and leave Output Directory empty.
+
+2. **Add duplicate protection (Upstash Redis, free):** Project → Storage → Create →
+   **Upstash for Redis** → connect it to the project. This adds `KV_REST_API_URL` and
+   `KV_REST_API_TOKEN` automatically. (Without it the site still works, but a Telegram
+   redelivery could send the same email twice.)
+
+3. **Environment variables:** Project → Settings → Environment Variables → add every
+   variable from `.env` (`TELEGRAM_*`, `EMAIL_*`, `DEFAULT_FROM_EMAIL`, optional
+   `EMAIL_SIGNATURE`) for **Production**. Then **Redeploy** so they take effect.
+
+4. **Connect the Telegram bot** to the site (stop `npm run telegram:poll` first):
+
+   ```sh
+   npm run telegram:webhook -- set https://<your-project>.vercel.app
+   npm run telegram:webhook -- info
+   ```
+
+5. **Custom domain:** Project → Settings → Domains → add `akhis.uz` and follow the DNS
+   instructions shown there. Then run the webhook `set` command again with
+   `https://akhis.uz`.
+
+6. **Test:** submit the form, reply to the notification in Telegram, check the email.
+   Logs: Project → Logs (look for lines starting with `[consultation]`).
+
+Code changes deploy automatically on every push to the production branch. After changing
+an environment variable, redeploy.
+
+## Cloudflare Workers (alternative)
+
+The site runs as one Cloudflare Worker named `akhis-actuarial-services`; settings are
+encrypted Worker secrets.
 
 1. **Log in to Cloudflare** (opens a browser):
 
@@ -51,7 +87,7 @@ secrets in production.
    npx wrangler tail akhis-actuarial-services
    ```
 
-## Later changes
+### Later changes (Cloudflare)
 
 | Change                   | Command                                               |
 | ------------------------ | ----------------------------------------------------- |

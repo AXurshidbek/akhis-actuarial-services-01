@@ -122,12 +122,49 @@ type SendFn = (
   },
 ) => Promise<void>;
 
-// worker-mailer imports `cloudflare:sockets`, which only exists on Workers,
-// so it is loaded lazily at send time.
-const defaultSend: SendFn = async (options, email) => {
+/** Cloudflare Workers identify themselves with this user agent. */
+export function isCloudflareWorkers(): boolean {
+  return typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
+}
+
+// Cloudflare Workers: worker-mailer (raw TCP via `cloudflare:sockets`, which
+// exists only there). Everywhere else (Vercel, Node): nodemailer.
+// Both are imported lazily so each platform only loads its own client.
+const workersSend: SendFn = async (options, email) => {
   const { WorkerMailer } = await import("worker-mailer");
   await WorkerMailer.send(options, email);
 };
+
+const nodeSend: SendFn = async (options, email) => {
+  const nodemailer = (await import("nodemailer")).default;
+  const transport = nodemailer.createTransport({
+    host: options.host,
+    port: options.port,
+    secure: options.secure, // implicit TLS (465)
+    requireTLS: options.startTls, // STARTTLS (587)
+    auth: options.credentials
+      ? { user: options.credentials.username, pass: options.credentials.password }
+      : undefined,
+    connectionTimeout: options.socketTimeoutMs,
+    greetingTimeout: options.responseTimeoutMs,
+    socketTimeout: options.responseTimeoutMs,
+  });
+  try {
+    await transport.sendMail({
+      from: { name: email.from.name ?? "", address: email.from.email },
+      to: email.to,
+      replyTo: { name: email.reply.name ?? "", address: email.reply.email },
+      subject: email.subject,
+      text: email.text,
+      html: email.html,
+    });
+  } finally {
+    transport.close();
+  }
+};
+
+const defaultSend: SendFn = (options, email) =>
+  isCloudflareWorkers() ? workersSend(options, email) : nodeSend(options, email);
 
 export function createSmtpMailer(config: SmtpConfig, send: SendFn = defaultSend): Mailer {
   const scrub = (text: string) => {

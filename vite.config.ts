@@ -21,7 +21,11 @@ export default defineConfig({
   vite: {
     // worker-mailer imports the Workers-only `cloudflare:sockets`; it is loaded
     // lazily on the server at send time, so keep the dev pre-bundler away from it.
-    optimizeDeps: { exclude: ["worker-mailer"] },
-    ssr: { optimizeDeps: { exclude: ["worker-mailer"] } },
+    optimizeDeps: { exclude: ["worker-mailer", "nodemailer"] },
+    ssr: { optimizeDeps: { exclude: ["worker-mailer", "nodemailer"] } },
+    // `cloudflare:*` modules exist only on Cloudflare Workers. Keep them as
+    // runtime imports so non-Cloudflare builds (Vercel) succeed; there the
+    // code that uses them is never loaded.
+    build: { rollupOptions: { external: [/^cloudflare:/] } },
   },
 });
