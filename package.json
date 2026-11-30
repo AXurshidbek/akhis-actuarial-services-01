@@ -9,7 +9,14 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "telegram:webhook": "node --env-file-if-exists=.env scripts/telegram-webhook.mjs",
+    "telegram:poll": "node --env-file-if-exists=.env scripts/telegram-poll.mjs",
+    "smtp:test": "node --env-file-if-exists=.env scripts/smtp-test.mjs",
+    "dev:worker": "npm run build && wrangler dev --config .output/server/wrangler.json --env-file \"$PWD/.env\" --persist-to .wrangler/state --port 8787",
+    "deploy": "node scripts/predeploy-check.mjs && npm test && npm run build && wrangler deploy --config .output/server/wrangler.json",
+    "secrets:push": "node scripts/push-secrets.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -63,6 +70,7 @@
     "tw-animate-css": "^1.3.4",
     "vaul": "^1.1.2",
     "vite-tsconfig-paths": "^6.0.2",
+    "worker-mailer": "^1.3.1",
     "zod": "^3.24.2"
   },
   "devDependencies": {
@@ -82,6 +90,8 @@
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "^7.3.1"
+    "vite": "^7.3.1",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.1"
   }
 }

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck, Award, GraduationCap, Globe2, BarChart3, Building2, Calculator, FileCheck2, LineChart, Layers, TrendingUp } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { useI18n } from "@/lib/i18n/I18nProvider";
-import founderImg from "@/assets/founder.jpg";
+import founderImg from "@/assets/Shamsuddinov_Bahodir_Raximovich.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
 
 export const Route = createFileRoute("/")({

@@ -29,6 +29,7 @@ export function SiteFooter() {
               <li><Link to="/about" className="hover:text-gold">{t("nav_about")}</Link></li>
               <li><Link to="/why-akhis" className="hover:text-gold">{t("nav_why")}</Link></li>
               <li><Link to="/team" className="hover:text-gold">{t("nav_team")}</Link></li>
+              <li><Link to="/clients" className="hover:text-gold">{t("nav_clients")}</Link></li>
               <li><Link to="/insights" className="hover:text-gold">{t("nav_insights")}</Link></li>
             </ul>
           </div>

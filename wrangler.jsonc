@@ -1,0 +1,20 @@
+// Merged by the build into .output/server/wrangler.json (main, assets and
+// compatibility settings are generated there). See DEPLOY.md.
+{
+  // Worker name: the site is served at https://akhis-actuarial-services.<your-subdomain>.workers.dev
+  // until a custom domain is attached.
+  "name": "akhis-actuarial-services",
+
+  // Request logs and console output in the Cloudflare dashboard (Workers → Logs).
+  "observability": { "enabled": true },
+
+  "kv_namespaces": [
+    {
+      // Prevents duplicate reply emails and duplicate notifications.
+      // Create it once and paste its id here:
+      //   npx wrangler kv namespace create CONSULTATIONS_KV
+      "binding": "CONSULTATIONS_KV",
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID",
+    },
+  ],
+}

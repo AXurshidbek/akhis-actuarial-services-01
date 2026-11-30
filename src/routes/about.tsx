@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHero } from "@/components/site/SiteLayout";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { Compass, Eye, Gem, Globe2 } from "lucide-react";
-import founderImg from "@/assets/founder.jpg";
+import founderImg from "@/assets/Shamsuddinov_Bahodir_Raximovich.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
